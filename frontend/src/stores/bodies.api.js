@@ -9,5 +9,8 @@ export function createBody(newBody) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(newBody),
-  }).then((res) => res.json());
+  }).then((res) => {
+    if (!res.ok) throw new Error(`Could not create planet (${res.status})`);
+    return res.json();
+  });
 }

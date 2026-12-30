@@ -7,7 +7,7 @@ import { useEffect } from "react";
 
 function App() {
   const { connect } = useWebsocketStore();
-  const { setBodies } = useBodiesStore();
+  const setBodies = useBodiesStore((state) => state.setBodies);
 
   useEffect(() => {
     const onOpen = () => console.log("open");
@@ -15,7 +15,6 @@ function App() {
       try {
         const data = JSON.parse(event.data);
         setBodies(data);
-        console.log("ws bodies", data);
       } catch (err) {
         console.error("❌ Failed to parse message", err);
       }

@@ -61,7 +61,7 @@ async def websocket_endpoint(websocket: WebSocket):
         while True:
             data = json.dumps(jsonable_encoder(bodies))
             await websocket.send_text(data)
-            await asyncio.sleep(0.2)
+            await asyncio.sleep(0.1)
     except (WebSocketDisconnect, RuntimeError):
         pass
     finally:
