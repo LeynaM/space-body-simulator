@@ -3,11 +3,10 @@ import { useBodiesStore } from "../../stores/bodies.store";
 export function sketch(p) {
   p.setup = async () => {
     p.createCanvas(p.width, p.height);
-    p.background(240);
   };
 
   p.draw = () => {
-    p.background("darkblue");
+    p.clear();
 
     p.noStroke();
     for (let body of useBodiesStore.getState().bodies) {

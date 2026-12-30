@@ -2,9 +2,9 @@ import styles from "./Header.module.css";
 
 function Header() {
   return (
-    <div className={styles.header}>
+    <header className={styles.header}>
       <h1>Space body simulator</h1>
-    </div>
+    </header>
   );
 }
 
