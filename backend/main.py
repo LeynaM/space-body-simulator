@@ -7,6 +7,7 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.middleware.cors import CORSMiddleware
 
 from models.body import Body
+from models.color import blend
 
 app = FastAPI()
 origins = [
@@ -116,6 +117,7 @@ def merge_close_bodies(bodies):
                         a.position.scalar_mult(a.mass) + b.position.scalar_mult(b.mass)
                     ).scalar_mult(1 / total_mass)
 
+                    a.color = blend(a.color, b.color, b.mass / total_mass)
                     a.mass = total_mass
                     a.velocity = new_velocity
                     a.position = new_position

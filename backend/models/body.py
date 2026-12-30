@@ -1,5 +1,8 @@
-from pydantic import BaseModel
+import random
 
+from pydantic import BaseModel, Field
+
+from models.color import PALETTE
 from models.vec2 import Vec2
 
 
@@ -9,6 +12,10 @@ class Body(BaseModel):
     velocity: Vec2 = Vec2()
     force: Vec2 = Vec2()
     mass: float = 6 * pow(10, 4)
+    color: str = Field(
+        default_factory=lambda: random.choice(PALETTE),
+        pattern=r"^#[0-9a-fA-F]{6}$",
+    )
 
     def update(self, dt=0.01):
         acceleration = self.force.scalar_mult(1 / self.mass)

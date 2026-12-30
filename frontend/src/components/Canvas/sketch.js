@@ -9,9 +9,9 @@ export function sketch(p) {
   p.draw = () => {
     p.background("darkblue");
 
-    p.fill("yellow");
     p.noStroke();
     for (let body of useBodiesStore.getState().bodies) {
+      p.fill(body.color);
       p.circle(body.position.x, body.position.y, body.diameter);
     }
   };
